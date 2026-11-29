@@ -29,12 +29,17 @@
   "dependencies": {
     "bcrypt": "^5.1.1",
     "cors": "^2.8.5",
-    "dotenv": "^18.0.10",
     "express": "^4.21.0",
-    "jsonwebtoken": "^9.0.2",
-    "pg": "^8.13.0"
+    "jsonwebtoken": "^9.0.2"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1"
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "cross-env": "^10.1.0",
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1",
+    "typescript": "^7.0.2"
   }
 }
