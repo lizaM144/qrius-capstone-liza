@@ -1,0 +1,40 @@
+{
+  "name": "dai-hire-me",
+  "version": "1.0.0",
+  "description": "Dai Hire Me - Qrius QA Automation Capstone Project. A job board for Nepal.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "db:setup": "node db_setup.js",
+    "test": "npx playwright test",
+    "test:ui": "npx playwright test --ui",
+    "test:headed": "npx playwright test --headed",
+    "test:debug": "npx playwright test --debug",
+    "test:report": "npx playwright show-report",
+    "test:ui-only": "npx playwright test tests/ui",
+    "test:api-only": "npx playwright test tests/api",
+    "test:db-only": "npx playwright test tests/db",
+    "test:security-only": "npx playwright test tests/security",
+    "test:a11y-only": "npx playwright test tests/accessibility"
+  },
+  "keywords": [
+    "qrius",
+    "capstone",
+    "qa",
+    "playwright"
+  ],
+  "author": "Liza Maharjan",
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.5",
+    "dotenv": "^18.0.10",
+    "express": "^4.21.0",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
+  }
+}
