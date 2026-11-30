@@ -2,7 +2,7 @@
 export type Role = 'admin' | 'employer' | 'jobseeker';
 
 //info about a user returned by api
-export interface UserDto {
+export interface User {
   id: number;
   full_name: string;
   email: string;
@@ -13,7 +13,7 @@ export interface UserDto {
 //successful login response from api
 export interface AuthResponse {
   message: string;
-  user: UserDto;
+  user: User;
   token: string;
 }
 
@@ -29,7 +29,7 @@ export interface NewUser {
 }
 
 //info about a job returned by api
-export interface JobDto {
+export interface Job {
   id: number;
   title: string;
   company: string;
@@ -57,7 +57,7 @@ export interface NewJob {
 }
 
 //application info
-export interface ApplicationDto {
+export interface Application {
   id: number;
   job_id: number;
   applicant_id: number;
@@ -75,6 +75,6 @@ export interface HealthResponse {
 export interface StatsResponse {
   open_jobs: number;
   companies: number;
-  total_applications: number;
-  registered_jobseekers: number;
+  applications: number;
+  jobseekers_count: number;
 }
