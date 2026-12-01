@@ -216,7 +216,6 @@ test('Reject minimum salary greater than maximum salary', async ({ api }) => {
     expect(response.status()).toBe(401);
   });
 
-  // 4. JOBS
 
   test('API-12: Anyone can view the jobs list', async ({ api }) => {
     const response = await api.get('/jobs');
