@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dai Hire Me</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #000080;
+            --indigo: #4B0082;
+            --coral: #FF7F50;
+            --blue: #005AF4;
+            --cyan: #00FBFF;
+            --ivory: #FFFBF0;
+            --lavender: #E1CFF3;
+            --sky: #B4E6FF;
+            --slate: #A3A6B7;
+            --ink: #1A1A2E;
+            --white: #FFFFFF;
+            --danger: #E53E3E;
+            --success: #38A169;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--ivory);
+            color: var(--ink);
+            min-height: 100vh;
+        }
+
+        /* ---------- NAV ---------- */
+        .navbar {
+            background: var(--navy);
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-brand {
+            color: var(--white);
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .nav-brand .accent { color: var(--coral); }
+        .nav-links { display: flex; gap: 1rem; align-items: center; }
+        .nav-links a, .nav-links button {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-family: inherit;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+        .nav-links a:hover, .nav-links button:hover { background: rgba(255,255,255,0.15); }
+        .nav-links .btn-coral {
+            background: var(--coral);
+            font-weight: 600;
+        }
+        .nav-links .btn-coral:hover { background: #e06a3f; }
+        .nav-user { color: var(--sky); font-size: 0.85rem; }
+
+        /* ---------- HERO ---------- */
+        .hero {
+            background: linear-gradient(135deg, var(--cyan), var(--blue), var(--indigo));
+            padding: 4rem 2rem;
+            text-align: center;
+            color: var(--white);
+        }
+        .hero h1 { font-size: 2.8rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .hero h1 .coral { color: var(--coral); }
+        .hero p { font-size: 1.1rem; opacity: 0.9; max-width: 600px; margin: 0 auto 2rem; }
+        .search-bar {
+            display: flex;
+            max-width: 700px;
+            margin: 0 auto;
+            gap: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        .search-bar input {
+            flex: 1;
+            padding: 1rem 1.2rem;
+            border: none;
+            font-size: 1rem;
+            font-family: inherit;
+            outline: none;
+        }
+        .search-bar button {
+            background: var(--coral);
+            color: var(--white);
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .search-bar button:hover { background: #e06a3f; }
+
+        /* ---------- STATS BAR ---------- */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            padding: 1.5rem 2rem;
+            background: var(--white);
+            border-bottom: 1px solid #eee;
+        }
+        .stat-item { text-align: center; }
+        .stat-num { font-size: 1.8rem; font-weight: 700; color: var(--navy); }
+        .stat-label { font-size: 0.8rem; color: var(--slate); text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* ---------- FILTERS ---------- */
+        .filters {
+            display: flex;
+            gap: 1rem;
+            padding: 1.5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .filters select, .filters input {
+            padding: 0.5rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            background: var(--white);
+        }
+        .filters label { font-size: 0.85rem; color: var(--slate); font-weight: 500; }
+
+        /* ---------- MAIN CONTENT ---------- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem 3rem; }
+        .page-title { font-size: 1.5rem; color: var(--navy); margin: 1.5rem 0 1rem; font-weight: 600; }
+
+        /* ---------- JOB CARDS ---------- */
+        .job-list { display: flex; flex-direction: column; gap: 1rem; }
+        .job-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            transition: box-shadow 0.2s;
+            cursor: pointer;
+        }
+        .job-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+        .job-card h3 { font-size: 1.1rem; color: var(--navy); margin-bottom: 0.3rem; }
+        .job-card .company { color: var(--blue); font-weight: 500; font-size: 0.95rem; }
+        .job-meta { display: flex; gap: 1rem; margin-top: 0.5rem; flex-wrap: wrap; }
+        .job-meta span {
+            font-size: 0.8rem;
+            color: var(--slate);
+            background: var(--ivory);
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+        }
+        .job-salary { font-weight: 600; color: var(--navy); font-size: 0.95rem; text-align: right; white-space: nowrap; }
+        .job-salary small { display: block; font-weight: 400; color: var(--slate); font-size: 0.75rem; }
+
+        /* ---------- JOB DETAIL MODAL ---------- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 200;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: var(--white);
+            border-radius: 16px;
+            max-width: 700px;
+            width: 100%;
+            padding: 2rem;
+            margin-top: 2rem;
+            position: relative;
+        }
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--slate);
+        }
+        .modal h2 { color: var(--navy); margin-bottom: 0.3rem; }
+        .modal .company { color: var(--blue); font-weight: 500; margin-bottom: 1rem; }
+        .modal .detail-section { margin: 1rem 0; }
+        .modal .detail-section h4 { color: var(--navy); font-size: 0.9rem; margin-bottom: 0.3rem; }
+        .modal .detail-section p { color: var(--ink); font-size: 0.9rem; line-height: 1.6; }
+        .btn-apply {
+            background: var(--coral);
+            color: var(--white);
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: background 0.2s;
+        }
+        .btn-apply:hover { background: #e06a3f; }
+        .btn-apply:disabled { background: var(--slate); cursor: not-allowed; }
+        .btn-link {
+            background: none; border: none; color: var(--blue); cursor: pointer;
+            font-family: inherit; font-size: 0.82rem; font-weight: 500; padding: 0.2rem 0.4rem;
+            text-decoration: underline;
+        }
+        .btn-link:hover { color: var(--navy); }
+        .btn-link.danger { color: var(--danger); }
+        .dash-card td select {
+            padding: 0.3rem 0.5rem; border: 1px solid #ddd; border-radius: 6px;
+            font-family: inherit; font-size: 0.82rem;
+        }
+
+        /* ---------- AUTH FORMS ---------- */
+        .auth-container {
+            max-width: 420px;
+            margin: 3rem auto;
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+        .auth-container h2 { color: var(--navy); text-align: center; margin-bottom: 1.5rem; }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; font-size: 0.85rem; color: var(--navy); font-weight: 500; margin-bottom: 0.3rem; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--blue);
+        }
+        .btn-primary {
+            width: 100%;
+            background: var(--navy);
+            color: var(--white);
+            border: none;
+            padding: 0.8rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-primary:hover { background: var(--indigo); }
+        .auth-toggle { text-align: center; margin-top: 1rem; font-size: 0.9rem; color: var(--slate); }
+        .auth-toggle a { color: var(--blue); text-decoration: none; font-weight: 500; cursor: pointer; }
+
+        /* ---------- DASHBOARD ---------- */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+        .dash-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .dash-card h3 { color: var(--navy); font-size: 1rem; margin-bottom: 1rem; }
+        .dash-card table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        .dash-card th { text-align: left; color: var(--slate); font-weight: 500; padding: 0.4rem 0; border-bottom: 1px solid #eee; }
+        .dash-card td { padding: 0.5rem 0; border-bottom: 1px solid #f5f5f5; }
+        .status-badge {
+            display: inline-block;
+            padding: 0.15rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        .status-pending { background: #FFF3CD; color: #856404; }
+        .status-reviewed { background: var(--sky); color: var(--navy); }
+        .status-shortlisted { background: var(--lavender); color: var(--indigo); }
+        .status-rejected { background: #FED7D7; color: #C53030; }
+        .status-hired { background: #C6F6D5; color: #276749; }
+        .status-open { background: #C6F6D5; color: #276749; }
+        .status-closed { background: #FED7D7; color: #C53030; }
+        .status-draft { background: #EDF2F7; color: #4A5568; }
+
+        /* ---------- TOAST ---------- */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            color: var(--white);
+            font-weight: 500;
+            font-size: 0.9rem;
+            z-index: 300;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast.success { background: var(--success); }
+        .toast.error { background: var(--danger); }
+
+        /* ---------- FOOTER ---------- */
+        .footer {
+            background: var(--navy);
+            color: var(--white);
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.85rem;
+        }
+        .footer span { color: var(--coral); }
+
+        /* ---------- PAGINATION ---------- */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+        .pagination button {
+            padding: 0.5rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background: var(--white);
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .pagination button.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+        .pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        /* ---------- EMPTY STATE ---------- */
+        .empty { text-align: center; padding: 3rem; color: var(--slate); }
+        .empty h3 { margin-bottom: 0.5rem; }
+
+        /* ---------- LOADING ---------- */
+        .loading { text-align: center; padding: 2rem; color: var(--slate); }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8rem; }
+            .stats-bar { gap: 1.5rem; flex-wrap: wrap; }
+            .job-card { flex-direction: column; }
+            .navbar { padding: 0 1rem; }
+            .search-bar { flex-direction: column; border-radius: 8px; }
+            .search-bar button { border-radius: 0; }
+        }
+
+        /* ---------- ACCESSIBILITY ---------- */
+        :focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 2px;
+        }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0,0,0,0);
+            border: 0;
+        }
+
+        /* Intentional issues for students to find */
+        .low-contrast-text { color: #ccc; } /* Bug: Low contrast, fails WCAG AA */
+        .missing-label { } /* Bug: Form input without label */
+        .bug-xss-title { } /* Bug: User input not escaped in job title */
+        .bug-sql-injection { } /* Bug: Search not parameterized (simulated) */
+        .bug-auth-bypass { } /* Bug: Client-side auth check only */
+        .bug-missing-aria { } /* Bug: Interactive elements lack ARIA roles */
+        .bug-broken-logout { } /* Bug: Logout clears UI but not state */
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <!-- A11Y BUG: <nav> has no aria-label to distinguish it; fine here but note multiple landmarks later -->
+    <nav class="navbar" role="navigation">
+        <a href="#" class="nav-brand" onclick="navigate('home')">
+            <!-- A11Y BUG: decorative/logo image would need alt; brand is text-only here (ok) -->
+            Dai Hire <span class="accent">Me</span>
+        </a>
+        <div class="nav-links" id="navLinks">
+            <a href="#" onclick="navigate('home')">Jobs</a>
+            <a href="#" onclick="navigate('login')" id="loginBtn">Login</a>
+            <a href="#" onclick="navigate('register')" id="registerBtn" class="btn-coral">Sign Up</a>
+        </div>
+    </nav>
+
+    <!-- Main content area -->
+    <main id="app" role="main"></main>
+
+    <!-- Job Detail Modal -->
+    <div class="modal-overlay" id="jobModal" role="dialog" aria-modal="true">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Dai Hire Me | Qrius QA Automation Capstone Project | Built with <span>&#10084;</span> in Nepal</p>
+        <p style="margin-top:0.3rem; font-size:0.75rem; color: var(--slate);">For educational purposes only. All company names are used for context.</p>
+    </footer>
+
+    <script>
+        // ---------- STATE ----------
+        const API = window.location.origin + '/api';
+        let currentUser = null;
+        let currentToken = null;
+        let currentPage = 1;
+
+        // Check saved session
+        const saved = localStorage.getItem('dhm_session');
+        if (saved) {
+            try {
+                const s = JSON.parse(saved);
+                currentUser = s.user;
+                currentToken = s.token;
+            } catch(e) { localStorage.removeItem('dhm_session'); }
+        }
+
+        // ---------- API HELPERS ----------
+        async function api(endpoint, options = {}) {
+            const headers = { 'Content-Type': 'application/json' };
+            if (currentToken) headers['Authorization'] = `Bearer ${currentToken}`;
+
+            const res = await fetch(`${API}${endpoint}`, { ...options, headers });
+            const data = await res.json();
+
+            if (!res.ok) throw { status: res.status, ...data };
+            return data;
+        }
+
+        // ---------- TOAST ----------
+        function showToast(msg, type = 'success') {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.className = `toast ${type} show`;
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        // ---------- NAVIGATION ----------
+        function navigate(page, data) {
+            updateNav();
+            const app = document.getElementById('app');
+            switch(page) {
+                case 'home': renderHome(app); break;
+                case 'login': renderLogin(app); break;
+                case 'register': renderRegister(app); break;
+                case 'dashboard': renderDashboard(app); break;
+                default: renderHome(app);
+            }
+        }
+
+        function updateNav() {
+            const nav = document.getElementById('navLinks');
+            if (currentUser) {
+                nav.innerHTML = `
+                    <a href="#" onclick="navigate('home')">Jobs</a>
+                    <a href="#" onclick="navigate('dashboard')">Dashboard</a>
+                    <span class="nav-user">${currentUser.full_name} (${currentUser.role})</span>
+                    <button onclick="logout()">Logout</button>
+                `;
+            } else {
+                nav.innerHTML = `
+                    <a href="#" onclick="navigate('home')">Jobs</a>
+                    <a href="#" onclick="navigate('login')" id="loginBtn">Login</a>
+                    <a href="#" onclick="navigate('register')" id="registerBtn" class="btn-coral">Sign Up</a>
+                `;
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            currentToken = null;
+            localStorage.removeItem('dhm_session');
+            showToast('Logged out');
+            navigate('home');
+        }
+
+        // ---------- HOME PAGE ----------
+        async function renderHome(app) {
+            app.innerHTML = `
+                <section class="hero">
+                    <h1>Find Your Next <span class="coral">Kaam</span></h1>
+                    <p>Nepal's freshest job board. Discover opportunities at top companies across the valley and beyond.</p>
+                    <div class="search-bar">
+                        <!-- A11Y BUG: no associated <label>; relies on placeholder only (aria-label removed) -->
+                        <input type="text" id="searchInput" placeholder="Search jobs, companies, skills...">
+                        <button onclick="searchJobs()">Search</button>
+                    </div>
+                </section>
+                <section class="stats-bar" id="statsBar"><div class="loading">Loading stats...</div></section>
+                <div class="container">
+                    <div class="filters" role="search">
+                        <div>
+                            <label for="filterLocation" class="sr-only">Filter by Location</label>
+                            <select id="filterLocation" onchange="loadJobs()" aria-label="Filter by location">
+                                <option value="">All Locations</option>
+                                <option value="Kathmandu">Kathmandu</option>
+                                <option value="Lalitpur">Lalitpur</option>
+                                <option value="Remote">Remote</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="filterType">Type</label>
+                            <select id="filterType" onchange="loadJobs()">
+                                <option value="">All Types</option>
+                                <option value="full-time">Full-time</option>
+                                <option value="part-time">Part-time</option>
+                                <option value="contract">Contract</option>
+                                <option value="internship">Internship</option>
+                                <option value="remote">Remote</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="filterCategory">Category</label>
+                            <select id="filterCategory" onchange="loadJobs()">
+                                <option value="">All Categories</option>
+                                <option value="Quality Assurance">Quality Assurance</option>
+                                <option value="Development">Development</option>
+                                <option value="DevOps">DevOps</option>
+                                <option value="Data">Data</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Business">Business</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="filterSort">Sort</label>
+                            <select id="filterSort" onchange="loadJobs()">
+                                <option value="newest">Newest</option>
+                                <option value="oldest">Oldest</option>
+                                <option value="salary_high">Salary: High to Low</option>
+                                <option value="salary_low">Salary: Low to High</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="jobList" class="job-list"><div class="loading">Loading jobs...</div></div>
+                    <div id="pagination" class="pagination"></div>
+                </div>
+            `;
+            loadStats();
+            loadJobs();
+        }
+
+        async function loadStats() {
+            try {
+                const data = await api('/stats');
+                document.getElementById('statsBar').innerHTML = `
+                    <div class="stat-item"><div class="stat-num">${data.open_jobs}</div><div class="stat-label">Open Jobs</div></div>
+                    <div class="stat-item"><div class="stat-num">${data.companies}</div><div class="stat-label">Companies</div></div>
+                    <div class="stat-item"><div class="stat-num">${data.total_applications}</div><div class="stat-label">Applications</div></div>
+                    <div class="stat-item"><div class="stat-num">${data.registered_jobseekers}</div><div class="stat-label">Job Seekers</div></div>
+                `;
+            } catch(e) {
+                document.getElementById('statsBar').innerHTML = '<div class="loading">Could not load stats</div>';
+            }
+        }
+
+        async function loadJobs() {
+            const list = document.getElementById('jobList');
+            list.innerHTML = '<div class="loading">Loading jobs...</div>';
+
+            const search = document.getElementById('searchInput')?.value || '';
+            const location = document.getElementById('filterLocation')?.value || '';
+            const job_type = document.getElementById('filterType')?.value || '';
+            const category = document.getElementById('filterCategory')?.value || '';
+            const sort = document.getElementById('filterSort')?.value || 'newest';
+
+            // BUG: Search input is sent directly without sanitization
+            // Students can test SQL injection: ' OR '1'='1 (harmless on backend but bad practice)
+
+            try {
+                const params = new URLSearchParams({ page: currentPage, limit: 5, sort });
+                if (search) params.set('search', search);
+                if (location) params.set('location', location);
+                if (job_type) params.set('job_type', job_type);
+                if (category) params.set('category', category);
+
+                const data = await api(`/jobs?${params}`);
+                if (data.jobs.length === 0) {
+                    list.innerHTML = '<div class="empty"><h3>No jobs found</h3><p>Try adjusting your filters</p></div>';
+                    document.getElementById('pagination').innerHTML = '';
+                    return;
+                }
+
+                // BUG: XSS - job.title and job.company rendered via innerHTML without escaping.
+                // A job posted with a <script> or <img onerror> payload in the title will execute.
+                list.innerHTML = data.jobs.map(job => `
+                    <div class="job-card bug-xss-title" onclick="viewJob(${job.id})" tabindex="0" role="button" aria-label="View ${job.title} at ${job.company}">
+                        <div>
+                            <h3>${job.title}</h3>
+                            <div class="company">${job.company}</div>
+                            <div class="job-meta">
+                                <span>${job.location}</span>
+                                <span>${job.job_type}</span>
+                                <span>${job.category}</span>
+                                ${job.deadline ? `<span>Deadline: ${new Date(job.deadline).toLocaleDateString('en-NP')}</span>` : ''}
+                            </div>
+                        </div>
+                        <div class="job-salary">
+                            ${job.salary_min && job.salary_max 
+                                ? `NPR ${job.salary_min.toLocaleString()} - ${job.salary_max.toLocaleString()}`
+                                : 'Negotiable'}
+                            <small>per month</small>
+                        </div>
+                    </div>
+                `).join('');
+
+                // Pagination
+                const totalPages = Math.ceil(data.total / 5);
+                const pgn = document.getElementById('pagination');
+                if (totalPages > 1) {
+                    let html = `<button ${currentPage <= 1 ? 'disabled' : ''} onclick="goPage(${currentPage - 1})">Prev</button>`;
+                    for (let i = 1; i <= totalPages; i++) {
+                        html += `<button class="${i === currentPage ? 'active' : ''}" onclick="goPage(${i})">${i}</button>`;
+                    }
+                    html += `<button ${currentPage >= totalPages ? 'disabled' : ''} onclick="goPage(${currentPage + 1})">Next</button>`;
+                    pgn.innerHTML = html;
+                } else {
+                    pgn.innerHTML = '';
+                }
+            } catch(e) {
+                list.innerHTML = '<div class="empty"><h3>Error loading jobs</h3><p>Please try again later</p></div>';
+            }
+        }
+
+        function goPage(p) { currentPage = p; loadJobs(); }
+        function searchJobs() { currentPage = 1; loadJobs(); }
+
+        // ---------- JOB DETAIL ----------
+        async function viewJob(id) {
+            try {
+                const job = await api(`/jobs/${id}`);
+                const modal = document.getElementById('jobModal');
+                const content = document.getElementById('modalContent');
+
+                // A11Y BUG: img has no alt attribute; H4 sections appear before any H3 (heading order skip from H2 to H4)
+                content.innerHTML = `
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40' fill='%23005AF4'/%3E%3C/svg%3E" style="border-radius:8px;margin-bottom:0.5rem">
+                    <h2>${job.title}</h2>
+                    <div class="company">${job.company} | ${job.location}</div>
+                    <div class="job-meta" style="margin-bottom:1rem">
+                        <span>${job.job_type}</span>
+                        <span>${job.category}</span>
+                        <span class="status-${job.status}">${job.status}</span>
+                    </div>
+                    ${job.salary_min && job.salary_max 
+                        ? `<p style="font-weight:600;color:var(--navy)">NPR ${job.salary_min.toLocaleString()} - ${job.salary_max.toLocaleString()} / month</p>` 
+                        : ''}
+                    <div class="detail-section">
+                        <h4>Description</h4>
+                        <p>${job.description}</p>
+                    </div>
+                    <div class="detail-section">
+                        <h4>Requirements</h4>
+                        <p>${job.requirements}</p>
+                    </div>
+                    ${job.deadline ? `<p class="low-contrast-text" style="margin-top:1rem;font-size:0.85rem">Deadline: ${new Date(job.deadline).toLocaleDateString()}</p>` : ''}
+                    ${currentUser?.role === 'jobseeker' && job.status === 'open'
+                        ? `<div style="margin-top:1rem">
+                               <div class="form-group">
+                                   <label for="coverLetter">Cover Letter (optional)</label>
+                                   <textarea id="coverLetter" rows="3" placeholder="Why are you a good fit?"></textarea>
+                               </div>
+                               <button class="btn-apply" onclick="applyJob(${job.id})">Apply Now</button>
+                           </div>`
+                        : currentUser ? '' : '<p style="margin-top:1rem;color:var(--slate)"><a href="#" onclick="closeModal();navigate(\'login\')">Login as a job seeker</a> to apply</p>'
+                    }
+                `;
+                modal.classList.add('active');
+            } catch(e) {
+                showToast('Could not load job details', 'error');
+            }
+        }
+
+        function closeModal() { document.getElementById('jobModal').classList.remove('active'); }
+        document.getElementById('jobModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('jobModal')) closeModal();
+        });
+
+        async function applyJob(jobId) {
+            try {
+                const coverLetter = document.getElementById('coverLetter')?.value || '';
+                await api('/applications', {
+                    method: 'POST',
+                    body: JSON.stringify({ job_id: jobId, cover_letter: coverLetter })
+                });
+                showToast('Application submitted!');
+                closeModal();
+            } catch(e) {
+                showToast(e.error || 'Failed to apply', 'error');
+            }
+        }
+
+        // ---------- LOGIN ----------
+        function renderLogin(app) {
+            app.innerHTML = `
+                <div class="auth-container">
+                    <h2>Welcome Back</h2>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="loginEmail">Email</label>
+                            <input type="email" id="loginEmail" required placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" required placeholder="Enter password">
+                        </div>
+                        <button type="submit" class="btn-primary">Login</button>
+                    </form>
+                    <div class="auth-toggle">
+                        Don't have an account? <a onclick="navigate('register')">Sign Up</a>
+                    </div>
+                    <div style="margin-top:1.5rem; padding:1rem; background:var(--ivory); border-radius:8px; font-size:0.8rem; color:var(--slate)">
+                        <strong style="color:var(--navy)">Test Accounts:</strong><br>
+                        Admin: admin@daihireme.com<br>
+                        Employer: sita@techcorp.com<br>
+                        Job Seeker: ram@gmail.com<br>
+                        Password (all): Test@123
+                    </div>
+                </div>
+            `;
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            try {
+                const data = await api('/auth/login', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        email: document.getElementById('loginEmail').value,
+                        password: document.getElementById('loginPassword').value
+                    })
+                });
+                currentUser = data.user;
+                currentToken = data.token;
+                localStorage.setItem('dhm_session', JSON.stringify({ user: data.user, token: data.token }));
+                showToast(`Welcome, ${data.user.full_name}!`);
+                navigate('dashboard');
+            } catch(e) {
+                showToast(e.error || 'Login failed', 'error');
+            }
+        }
+
+        // ---------- REGISTER ----------
+        function renderRegister(app) {
+            app.innerHTML = `
+                <div class="auth-container">
+                    <h2>Create Account</h2>
+                    <form onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <label for="regName">Full Name</label>
+                            <input type="text" id="regName" required placeholder="Ram Maharjan">
+                        </div>
+                        <div class="form-group">
+                            <label for="regEmail">Email</label>
+                            <input type="email" id="regEmail" required placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="regPassword">Password</label>
+                            <input type="password" id="regPassword" required placeholder="Min 6 characters" minlength="6">
+                            <small class="bug-sql-injection" style="display:none">BUG: Weak validation - accepts common weak passwords like 'password' or '123456'</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="regRole">I am a</label>
+                            <select id="regRole" required>
+                                <option value="">Select role</option>
+                                <option value="jobseeker">Job Seeker</option>
+                                <option value="employer">Employer</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="regPhone">Phone</label>
+                            <input type="text" id="regPhone" placeholder="98XXXXXXXX">
+                        </div>
+                        <div class="form-group" id="companyGroup" style="display:none">
+                            <label for="regCompany">Company</label>
+                            <input type="text" id="regCompany" placeholder="Your company name">
+                        </div>
+                        <button type="submit" class="btn-primary">Sign Up</button>
+                    </form>
+                    <div class="auth-toggle">
+                        Already have an account? <a onclick="navigate('login')">Login</a>
+                    </div>
+                </div>
+            `;
+            document.getElementById('regRole').addEventListener('change', (e) => {
+                document.getElementById('companyGroup').style.display = e.target.value === 'employer' ? 'block' : 'none';
+            });
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            try {
+                const body = {
+                    full_name: document.getElementById('regName').value,
+                    email: document.getElementById('regEmail').value,
+                    password: document.getElementById('regPassword').value,
+                    role: document.getElementById('regRole').value,
+                    phone: document.getElementById('regPhone').value,
+                    company: document.getElementById('regCompany')?.value || null
+                };
+                const data = await api('/auth/register', { method: 'POST', body: JSON.stringify(body) });
+                currentUser = data.user;
+                currentToken = data.token;
+                localStorage.setItem('dhm_session', JSON.stringify({ user: data.user, token: data.token }));
+                showToast('Account created!');
+                navigate('dashboard');
+            } catch(e) {
+                showToast(e.error || 'Registration failed', 'error');
+            }
+        }
+
+        // ---------- DASHBOARD ----------
+        async function renderDashboard(app) {
+            if (!currentUser) { navigate('login'); return; }
+            app.innerHTML = `
+                <div class="container">
+                    <h2 class="page-title">Dashboard - ${currentUser.full_name}</h2>
+                    <div class="dashboard-grid" id="dashContent"><div class="loading">Loading dashboard...</div></div>
+                </div>
+            `;
+
+            const dash = document.getElementById('dashContent');
+
+            if (currentUser.role === 'jobseeker') {
+                try {
+                    const appData = await api('/applications');
+                    dash.innerHTML = `
+                        <div class="dash-card" style="grid-column: 1 / -1">
+                            <h3>My Applications (${appData.total})</h3>
+                            ${appData.applications.length > 0 ? `
+                                <table>
+                                    <thead><tr><th>Job</th><th>Company</th><th>Status</th><th>Applied</th></tr></thead>
+                                    <tbody>
+                                        ${appData.applications.map(a => `
+                                            <tr>
+                                                <td>${a.job_title}</td>
+                                                <td>${a.job_company}</td>
+                                                <td><span class="status-badge status-${a.status}">${a.status}</span></td>
+                                                <td>${new Date(a.applied_at).toLocaleDateString()}</td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            ` : '<p style="color:var(--slate)">No applications yet. Browse jobs and apply!</p>'}
+                        </div>
+                    `;
+                } catch(e) { dash.innerHTML = '<div class="empty">Could not load applications</div>'; }
+            } else if (currentUser.role === 'employer') {
+                try {
+                    const [jobData, appData] = await Promise.all([
+                        api('/jobs?status=open&limit=50'),
+                        api('/applications')
+                    ]);
+                    const myJobs = jobData.jobs.filter(j => j.employer_id === currentUser.id);
+                    const statuses = ['pending','reviewed','shortlisted','rejected','hired'];
+                    dash.innerHTML = `
+                        <div class="dash-card" style="grid-column: 1 / -1">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+                                <h3 style="margin:0">My Job Postings (${myJobs.length})</h3>
+                                <button class="btn-apply" style="margin:0;padding:0.5rem 1.2rem" onclick="openJobForm()">+ Post a Job</button>
+                            </div>
+                            ${myJobs.length > 0 ? `
+                                <table>
+                                    <thead><tr><th>Title</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead>
+                                    <tbody>
+                                        ${myJobs.map(j => `
+                                            <tr>
+                                                <td>${j.title}</td>
+                                                <td>${j.location}</td>
+                                                <td><span class="status-badge status-${j.status}">${j.status}</span></td>
+                                                <td>
+                                                    <button class="btn-link" onclick="openJobForm(${j.id})">Edit</button>
+                                                    <button class="btn-link danger" onclick="deleteJob(${j.id})">Delete</button>
+                                                </td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            ` : '<p style="color:var(--slate)">No job postings yet. Click "Post a Job" to create one.</p>'}
+                        </div>
+                        <div class="dash-card" style="grid-column: 1 / -1">
+                            <h3>Received Applications (${appData.total})</h3>
+                            ${appData.applications.length > 0 ? `
+                                <table>
+                                    <thead><tr><th>Applicant</th><th>Job</th><th>Status</th><th>Update Status</th></tr></thead>
+                                    <tbody>
+                                        ${appData.applications.map(a => `
+                                            <tr>
+                                                <td>${a.applicant_name}</td>
+                                                <td>${a.job_title}</td>
+                                                <td><span class="status-badge status-${a.status}">${a.status}</span></td>
+                                                <td>
+                                                    <select onchange="updateApplicationStatus(${a.id}, this.value)" aria-label="Update status for ${a.applicant_name}">
+                                                        ${statuses.map(s => `<option value="${s}" ${s === a.status ? 'selected' : ''}>${s}</option>`).join('')}
+                                                    </select>
+                                                </td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            ` : '<p style="color:var(--slate)">No applications yet.</p>'}
+                        </div>
+                    `;
+                } catch(e) { dash.innerHTML = '<div class="empty">Could not load dashboard</div>'; }
+            } else if (currentUser.role === 'admin') {
+                try {
+                    const [stats, users, catStats] = await Promise.all([
+                        api('/stats'),
+                        api('/users'),
+                        api('/stats/categories')
+                    ]);
+                    dash.innerHTML = `
+                        <div class="dash-card">
+                            <h3>Platform Stats</h3>
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+                                <div><div class="stat-num">${stats.open_jobs}</div><div class="stat-label">Open Jobs</div></div>
+                                <div><div class="stat-num">${stats.companies}</div><div class="stat-label">Companies</div></div>
+                                <div><div class="stat-num">${stats.total_applications}</div><div class="stat-label">Applications</div></div>
+                                <div><div class="stat-num">${stats.registered_jobseekers}</div><div class="stat-label">Job Seekers</div></div>
+                            </div>
+                        </div>
+                        <div class="dash-card">
+                            <h3>Jobs by Category</h3>
+                            ${catStats.map(c => `
+                                <div style="display:flex;justify-content:space-between;padding:0.4rem 0;border-bottom:1px solid #f5f5f5">
+                                    <span>${c.category}</span>
+                                    <strong style="color:var(--navy)">${c.count}</strong>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="dash-card" style="grid-column: 1 / -1">
+                            <h3>Users (${users.total})</h3>
+                            <table>
+                                <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Action</th></tr></thead>
+                                <tbody>
+                                    ${users.users.map(u => `
+                                        <tr>
+                                            <td>${u.full_name}</td>
+                                            <td>${u.email}</td>
+                                            <td>${u.role}</td>
+                                            <td><span class="status-badge status-${u.is_active ? 'open' : 'closed'}">${u.is_active ? 'Active' : 'Inactive'}</span></td>
+                                            <td>
+                                                ${u.role === 'admin' ? '<span style="color:var(--slate);font-size:0.8rem">-</span>'
+                                                  : `<button class="btn-link ${u.is_active ? 'danger' : ''}" onclick="toggleUserStatus(${u.id}, ${!u.is_active})">${u.is_active ? 'Deactivate' : 'Activate'}</button>`}
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                } catch(e) { dash.innerHTML = '<div class="empty">Could not load dashboard</div>'; }
+            }
+        }
+
+        // ---------- EMPLOYER: POST / EDIT JOB ----------
+        async function openJobForm(jobId) {
+            let job = null;
+            if (jobId) {
+                try { job = await api(`/jobs/${jobId}`); } catch(e) { showToast('Could not load job', 'error'); return; }
+            }
+            const modal = document.getElementById('jobModal');
+            const content = document.getElementById('modalContent');
+            content.innerHTML = `
+                <h2>${job ? 'Edit Job' : 'Post a Job'}</h2>
+                <form onsubmit="submitJobForm(event, ${jobId || 'null'})">
+                    <div class="form-group">
+                        <label for="jfTitle">Job Title</label>
+                        <input type="text" id="jfTitle" required value="${job ? job.title.replace(/"/g,'&quot;') : ''}">
+                    </div>
+                    <div class="form-group">
+                        <label for="jfCompany">Company</label>
+                        <input type="text" id="jfCompany" required value="${job ? job.company.replace(/"/g,'&quot;') : (currentUser.company || '')}">
+                    </div>
+                    <div class="form-group">
+                        <label for="jfLocation">Location</label>
+                        <input type="text" id="jfLocation" required value="${job ? job.location : ''}" placeholder="e.g. Kathmandu">
+                    </div>
+                    <div class="form-group">
+                        <label for="jfType">Job Type</label>
+                        <select id="jfType" required>
+                            ${['full-time','part-time','contract','internship','remote'].map(t => `<option value="${t}" ${job && job.job_type === t ? 'selected' : ''}>${t}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="jfCategory">Category</label>
+                        <input type="text" id="jfCategory" required value="${job ? job.category : ''}" placeholder="e.g. Quality Assurance">
+                    </div>
+                    <div style="display:flex;gap:1rem">
+                        <div class="form-group" style="flex:1">
+                            <label for="jfSalaryMin">Salary Min (NPR)</label>
+                            <input type="number" id="jfSalaryMin" value="${job && job.salary_min ? job.salary_min : ''}">
+                        </div>
+                        <div class="form-group" style="flex:1">
+                            <label for="jfSalaryMax">Salary Max (NPR)</label>
+                            <input type="number" id="jfSalaryMax" value="${job && job.salary_max ? job.salary_max : ''}">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="jfDescription">Description</label>
+                        <textarea id="jfDescription" rows="3" required>${job ? job.description : ''}</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="jfRequirements">Requirements</label>
+                        <textarea id="jfRequirements" rows="3" required>${job ? job.requirements : ''}</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="jfStatus">Status</label>
+                        <select id="jfStatus">
+                            ${['open','closed','draft'].map(s => `<option value="${s}" ${job && job.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-apply">${job ? 'Save Changes' : 'Post Job'}</button>
+                </form>
+            `;
+            modal.classList.add('active');
+        }
+
+        async function submitJobForm(e, jobId) {
+            e.preventDefault();
+            const body = {
+                title: document.getElementById('jfTitle').value,
+                company: document.getElementById('jfCompany').value,
+                location: document.getElementById('jfLocation').value,
+                job_type: document.getElementById('jfType').value,
+                category: document.getElementById('jfCategory').value,
+                salary_min: document.getElementById('jfSalaryMin').value ? parseInt(document.getElementById('jfSalaryMin').value) : null,
+                salary_max: document.getElementById('jfSalaryMax').value ? parseInt(document.getElementById('jfSalaryMax').value) : null,
+                description: document.getElementById('jfDescription').value,
+                requirements: document.getElementById('jfRequirements').value,
+                status: document.getElementById('jfStatus').value
+            };
+            try {
+                if (jobId) {
+                    await api(`/jobs/${jobId}`, { method: 'PUT', body: JSON.stringify(body) });
+                    showToast('Job updated');
+                } else {
+                    await api('/jobs', { method: 'POST', body: JSON.stringify(body) });
+                    showToast('Job posted');
+                }
+                closeModal();
+                renderDashboard(document.getElementById('app'));
+            } catch(e) {
+                showToast(e.error || 'Failed to save job', 'error');
+            }
+        }
+
+        async function deleteJob(jobId) {
+            if (!confirm('Delete this job posting? This also removes its applications.')) return;
+            try {
+                await api(`/jobs/${jobId}`, { method: 'DELETE' });
+                showToast('Job deleted');
+                renderDashboard(document.getElementById('app'));
+            } catch(e) {
+                showToast(e.error || 'Failed to delete', 'error');
+            }
+        }
+
+        async function updateApplicationStatus(appId, status) {
+            try {
+                await api(`/applications/${appId}`, { method: 'PUT', body: JSON.stringify({ status }) });
+                showToast('Application status updated');
+                renderDashboard(document.getElementById('app'));
+            } catch(e) {
+                showToast(e.error || 'Failed to update', 'error');
+            }
+        }
+
+        // ---------- ADMIN: USER STATUS ----------
+        async function toggleUserStatus(userId, makeActive) {
+            try {
+                await api(`/users/${userId}/status`, { method: 'PUT', body: JSON.stringify({ is_active: makeActive }) });
+                showToast(`User ${makeActive ? 'activated' : 'deactivated'}`);
+                renderDashboard(document.getElementById('app'));
+            } catch(e) {
+                showToast(e.error || 'Failed to update user', 'error');
+            }
+        }
+
+        // ---------- KEYBOARD NAV ----------
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+        document.getElementById('searchInput')?.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') searchJobs();
+        });
+
+        // ---------- INIT ----------
+        navigate('home');
+    </script>
+</body>
+</html>
