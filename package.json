@@ -16,7 +16,8 @@
     "test:api-only": "npx playwright test tests/api",
     "test:db-only": "npx playwright test tests/db",
     "test:security-only": "npx playwright test tests/security",
-    "test:a11y-only": "npx playwright test tests/accessibility"
+    "test:a11y-only": "npx playwright test tests/accessibility",
+    "reset:test-data": "node scripts/reset-test-data.js"
   },
   "keywords": [
     "qrius",
@@ -35,6 +36,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.1",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.6.11",
     "@types/pg": "^8.23.1",
     "cross-env": "^10.1.0",
