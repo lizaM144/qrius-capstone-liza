@@ -25,7 +25,6 @@ export interface NewUser {
   role: 'employer' | 'jobseeker';
   phone?: string;
   company?: string;
-  bio?: string;
 }
 
 //info about a job returned by api
@@ -36,6 +35,8 @@ export interface Job {
   location: string;
   job_type: string;
   category: string;
+  description: string;
+  requirements: string;
   salary_min: number | null;
   salary_max: number | null;
   status: string;

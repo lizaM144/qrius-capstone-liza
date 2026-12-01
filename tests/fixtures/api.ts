@@ -170,11 +170,11 @@ export class ApiClient {
   }
 }
 
-interface WorkerFixtures {
+export interface WorkerFixtures {
   seeds: Record<SeedRole, SeedSession>;
 }
 
-interface TestFixtures {
+export interface TestFixtures {
   api: ApiClient;
 }
 
